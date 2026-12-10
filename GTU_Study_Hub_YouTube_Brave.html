@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#237a4b" />
+<title>GTU Study Hub – YouTube & Brave</title>
+<style>
+:root{
+  --page:#f5f8f5;--surface:#ffffff;--surface-soft:#eef6f0;--line:#d8e5db;
+  --text:#1c2b21;--muted:#526357;--green:#237a4b;--green-dark:#185d38;
+  --green-pale:#e8f4eb;--red:#c62828;--red-pale:#fff0ef;
+  --shadow:0 2px 10px rgba(25,60,38,.06);--radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--text);font-family:"Noto Sans Gujarati","Nirmala UI",Arial,system-ui,sans-serif;font-size:16px;line-height:1.5;min-height:100vh}
+[hidden]{display:none!important}
+button,input,select{font:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+.app-shell{max-width:960px;margin:0 auto;padding:16px 16px 34px}
+.topbar{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:13px 16px;box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:11px;min-width:0;cursor:pointer}
+.brand-mark{width:42px;height:42px;border-radius:11px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;letter-spacing:.3px;flex:0 0 auto}
+.brand-title{font-size:17px;font-weight:800;color:var(--green-dark);line-height:1.25}
+.brand-sub{font-size:13px;color:var(--muted);margin-top:2px}
+.hero{padding:25px 2px 16px}
+.hero h1{margin:0 0 7px;font-size:clamp(25px,4vw,34px);line-height:1.25;letter-spacing:0;color:var(--green-dark);font-weight:800}
+.hero p{margin:0;color:var(--muted);font-size:16px;line-height:1.65;max-width:760px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stat-pill{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 11px;color:var(--muted);font-size:13px}
+.stat-pill b{color:var(--green-dark);font-size:15px;margin-right:4px}
+.toolbar{display:flex;gap:10px;align-items:center;margin:12px 0 22px}
+.search-wrap{position:relative;flex:1;min-width:180px}
+.search-wrap span{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:18px}
+.search-input{width:100%;min-height:48px;padding:11px 13px 11px 39px;background:var(--surface);border:1px solid #bdcfc1;border-radius:10px;color:var(--text);outline:none}
+.search-input::placeholder{color:#718075}
+.search-input:focus,.select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(35,122,75,.12)}
+.select{min-height:48px;max-width:190px;background:var(--surface);border:1px solid #bdcfc1;border-radius:10px;color:var(--text);padding:10px 34px 10px 12px;outline:none}
+.select option{background:#fff;color:#1c2b21}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 12px}
+.section-head h2{font-size:22px;line-height:1.3;margin:0;color:var(--green-dark)}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.tag{font-size:12px;font-weight:700;color:var(--green-dark);background:var(--green-pale);padding:6px 9px;border-radius:8px;white-space:nowrap}
+.subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.subject-card{display:block;width:100%;min-height:150px;text-align:left;padding:16px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:12px;box-shadow:var(--shadow);color:var(--text);transition:border-color .15s,background .15s}
+.subject-card:hover,.subject-card:focus-visible{border-color:var(--red);border-left-color:var(--red);background:#fffafa;outline:none}
+.subject-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.subject-icon{font-size:21px;line-height:1}
+.subject-code{font-size:12px;color:var(--muted);font-weight:700}
+.subject-card h3{font-size:18px;line-height:1.35;margin:12px 0 5px;color:var(--green-dark)}
+.subject-card p{font-size:14px;color:var(--muted);margin:0;line-height:1.45}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;font-size:13px;color:var(--muted)}
+.card-count{font-weight:600}
+.arrow-circle{color:var(--green);font-size:20px;font-weight:700}
+.progress-line{height:6px;background:#e5eee7;border-radius:20px;overflow:hidden;margin-top:11px}
+.progress-line span{display:block;height:100%;background:var(--green)!important;border-radius:20px;transition:width .2s}
+.view{animation:appear .14s ease-out}
+@keyframes appear{from{opacity:.7}to{opacity:1}}
+.back-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 14px}
+.back-btn,.small-btn,.link-btn,.video-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:9px 13px;border:1px solid var(--green);border-radius:9px;background:var(--green);color:#fff;font-size:14px;font-weight:700;transition:background .15s,border-color .15s,color .15s}
+.back-btn{background:var(--surface);color:var(--green-dark)}
+.back-btn:hover,.small-btn:hover,.link-btn:hover,.video-btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.crumbs{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.crumbs button{border:0;background:transparent;color:var(--green-dark);padding:2px;font-weight:700}
+.crumbs button:hover{color:var(--red);text-decoration:underline}
+.subject-hero{padding:14px 15px;background:var(--green-pale);border:1px solid var(--line);border-radius:12px;margin-bottom:20px}
+.subject-hero-row{display:flex;align-items:center;gap:12px}
+.subject-hero-icon{font-size:24px}
+.subject-hero h3{margin:0;font-size:18px;color:var(--green-dark)}
+.subject-hero p{margin:3px 0 0;font-size:13px;color:var(--muted)}
+.page-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:17px 0 14px}
+.page-title h2{font-size:23px;line-height:1.35;margin:0 0 4px;color:var(--green-dark)}
+.page-title p{font-size:14px;color:var(--muted);margin:0;line-height:1.5}
+.progress-badge{border:1px solid #c7ddce;background:var(--green-pale);color:var(--green-dark);border-radius:9px;padding:7px 10px;font-weight:700;white-space:nowrap;font-size:13px}
+.unit-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.unit-card{width:100%;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:11px;padding:13px;display:flex;align-items:center;gap:12px;text-align:left;min-height:80px;color:var(--text);box-shadow:var(--shadow);transition:border-color .15s,background .15s}
+.unit-card:hover,.unit-card:focus-visible{border-color:var(--red);border-left-color:var(--red);background:#fffafa;outline:none}
+.unit-number{width:42px;height:42px;flex:0 0 42px;border-radius:9px;display:grid;place-items:center;background:var(--green-pale);color:var(--green-dark);font-weight:800}
+.unit-meta{flex:1;min-width:0}
+.unit-meta strong{display:block;font-size:16px;line-height:1.4;color:var(--green-dark)}
+.unit-meta small{display:block;color:var(--muted);margin-top:3px;font-size:13px}
+.mini-progress{display:block;height:5px;border-radius:20px;background:#e6eee8;overflow:hidden;margin-top:7px}
+.mini-progress span{display:block;height:100%;border-radius:20px;background:var(--green)}
+.unit-chevron{color:var(--green);font-size:22px}
+.unit-resource{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.link-btn{font-size:13px;min-height:39px;padding:8px 11px}
+.topic-list{display:flex;flex-direction:column;gap:10px}
+.topic-card{border:1px solid var(--line);background:var(--surface);border-radius:11px;overflow:hidden}
+.topic-card.open{border-color:#a9c9b2}
+.topic-head{width:100%;border:0;background:var(--surface);padding:14px;display:flex;align-items:center;gap:10px;text-align:left;color:var(--text)}
+.topic-head:hover{background:#f7fbf8}
+.topic-index{width:30px;height:30px;flex:0 0 30px;border-radius:8px;background:var(--green-pale);color:var(--green-dark);display:grid;place-items:center;font-size:12px;font-weight:800}
+.topic-name{flex:1;font-weight:700;font-size:16px;line-height:1.4;color:var(--green-dark)}
+.topic-count{font-size:12px;color:var(--muted);white-space:nowrap}
+.topic-chevron{color:var(--green);font-size:18px;transition:transform .15s}
+.topic-card.open .topic-chevron{transform:rotate(180deg)}
+.topic-body{display:none;padding:0 14px 14px 54px}
+.topic-card.open .topic-body{display:block}
+.topic-intro{font-size:14px;color:var(--muted);line-height:1.5;margin:0 0 10px}
+.subtopic-list{display:flex;flex-direction:column;gap:8px}
+.subtopic-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px;border:1px solid #e1e9e3;background:#fbfdfb;border-radius:9px}
+.subtopic-row.done{background:#f0f8f2;border-color:#c9dfcf}
+.subtopic-left{display:flex;align-items:flex-start;gap:10px;min-width:0;flex:1}
+.check{appearance:auto;width:19px;height:19px;flex:0 0 19px;margin:2px 0 0;accent-color:var(--green);cursor:pointer}
+.check:hover{accent-color:var(--red)}
+.subtopic-name{font-size:15px;line-height:1.5;color:var(--text);overflow-wrap:anywhere}
+.subtopic-row.done .subtopic-name{color:#52695a}
+.video-btn{min-width:116px;min-height:38px;padding:8px 10px;font-size:13px;flex:0 0 auto}
+.play{font-size:12px}
+.topic-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.small-btn{font-size:13px;min-height:38px;background:var(--surface);color:var(--green-dark)}
+.resource-note{font-size:13px;color:var(--muted);line-height:1.6;margin:15px 0 0;padding:10px 12px;background:var(--surface-soft);border-radius:9px}
+.search-results{display:flex;flex-direction:column;gap:8px}
+.result-item{display:flex;align-items:center;gap:11px;width:100%;padding:12px;text-align:left;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:10px;background:var(--surface);color:var(--text)}
+.result-item:hover{border-color:var(--red);border-left-color:var(--red);background:#fffafa}
+.result-icon{font-size:19px}
+.result-text{flex:1;min-width:0}
+.result-text strong{display:block;font-size:15px;color:var(--green-dark)}
+.result-text small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.empty{padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--muted)}
+.footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:28px;padding:13px 2px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,15px);opacity:0;pointer-events:none;padding:10px 15px;border-radius:9px;background:var(--green-dark);color:#fff;font-size:14px;box-shadow:var(--shadow);transition:opacity .15s,transform .15s;z-index:30}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(35,122,75,.25);outline-offset:2px}
+@media(max-width:650px){
+ .app-shell{padding:10px 11px 26px}.topbar{padding:11px 12px}.brand-mark{width:38px;height:38px}.brand-title{font-size:15px}.brand-sub{font-size:12px}
+ .hero{padding:20px 1px 12px}.hero h1{font-size:26px}.hero p{font-size:15px}
+ .toolbar{flex-direction:column;align-items:stretch;margin:10px 0 18px}.search-wrap{width:100%}.select{max-width:none;width:100%}
+ .subject-grid{grid-template-columns:1fr;gap:9px}.subject-card{min-height:unset;padding:14px}.subject-card h3{font-size:17px;margin-top:9px}
+ .section-head h2{font-size:20px}.page-title{align-items:flex-start}.page-title h2{font-size:20px}.progress-badge{font-size:12px;padding:6px 8px}
+ .unit-card{min-height:74px;padding:11px}.unit-meta strong{font-size:15px}
+ .topic-head{padding:12px;gap:8px}.topic-name{font-size:15px}.topic-count{font-size:11px}
+ .topic-body{padding:0 10px 12px 12px}.subtopic-row{align-items:flex-start;padding:9px;gap:8px}.subtopic-name{font-size:14px}.video-btn{min-width:96px;padding:7px 8px;font-size:12px}
+ .back-row{margin:14px 0}.footer{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Refined, comfortable visual theme */
+:root{
+  --page:#f2f7f3;--surface:#ffffff;--surface-soft:#edf5ef;--line:#d4e3d8;
+  --text:#1c2a21;--muted:#53665a;--green:#26784b;--green-dark:#174d32;
+  --green-pale:#e7f3e9;--red:#c62828;--red-pale:#fff0ef;
+  --shadow:0 8px 24px rgba(20,67,40,.075);--radius:18px;
+}
+body{font-family:'Hind Vadodara','Noto Sans Gujarati','Nirmala UI',system-ui,sans-serif;font-size:16.5px;line-height:1.58;background:linear-gradient(180deg,#edf5ef 0,#f6f8f6 290px,#f4f7f4 100%);}
+.app-shell{max-width:1060px;padding:20px 20px 42px;}
+.topbar{background:linear-gradient(110deg,#174d32 0%,#23764a 62%,#33865a 100%);border:0;border-radius:18px;padding:15px 18px;box-shadow:0 10px 28px rgba(18,74,43,.17);}
+.brand-mark{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);border-radius:13px;width:46px;height:46px;font-family:Inter,Arial,sans-serif;font-size:14px;}
+.brand-title{color:#fff;font-size:19px;letter-spacing:.1px;}
+.brand-sub{color:rgba(255,255,255,.82);font-size:13px;}
+.hero{position:relative;overflow:hidden;margin-top:18px;padding:29px 28px 24px;background:linear-gradient(115deg,#e4f2e7 0%,#f8fbf8 68%,#eaf5ec 100%);border:1px solid #d4e7d9;border-radius:22px;box-shadow:var(--shadow);}
+.hero:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:-82px;top:-100px;background:rgba(40,125,76,.075);pointer-events:none;}
+.hero h1{font-size:clamp(28px,4vw,38px);font-weight:800;color:#174d32;letter-spacing:-.25px;}
+.hero p{font-size:17px;max-width:780px;color:#4b6253;}
+.hero-stats{gap:9px;margin-top:18px;position:relative;z-index:1;}
+.stat-pill{padding:8px 13px;border-radius:11px;background:#fff;border:1px solid #d6e6da;color:#506456;font-size:14px;box-shadow:0 2px 6px rgba(23,77,50,.04);}
+.stat-pill b{font-family:Inter,Arial,sans-serif;color:#1d6840;font-size:16px;}
+.toolbar{gap:12px;margin:17px 0 25px;}
+.search-input,.select{min-height:51px;border-radius:13px;border:1px solid #ccdbd0;background:#fff;font-size:16px;box-shadow:0 3px 10px rgba(28,65,40,.035);}
+.search-input{padding-left:43px;}
+.select{max-width:205px;}
+.section-head{margin:24px 0 14px;}
+.section-head h2{font-size:25px;font-weight:800;color:#194f33;}
+.section-head p{font-size:15px;}
+.tag{border-radius:20px;padding:7px 12px;font-size:12px;letter-spacing:.2px;}
+.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;}
+.subject-card{position:relative;min-height:166px;padding:18px 19px 15px;border:1px solid #dbe7de;border-left:5px solid var(--subject,var(--green));border-radius:17px;box-shadow:0 5px 16px rgba(21,67,40,.055);background:#fff;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease;}
+.subject-card:hover,.subject-card:focus-visible{transform:translateY(-3px);box-shadow:0 12px 24px rgba(130,29,29,.10);border-color:#e3a8a8;border-left-color:var(--red);background:#fffafa;}
+.subject-icon{width:42px;height:42px;border-radius:13px;background:#eff6f0;display:grid;place-items:center;font-size:23px;}
+.subject-code{font-family:Inter,Arial,sans-serif;font-size:11px;letter-spacing:.3px;background:#f2f6f2;padding:5px 8px;border-radius:8px;}
+.subject-card h3{font-size:19px;line-height:1.38;margin:12px 0 5px;font-weight:800;}
+.subject-card p{font-size:14.5px;line-height:1.55;}
+.card-bottom{margin-top:13px;font-size:13px;}
+.arrow-circle{width:27px;height:27px;border-radius:50%;background:#edf5ef;display:grid;place-items:center;font-size:20px;}
+.progress-line{height:7px;border-radius:30px;margin-top:12px;background:#e7efe9;}
+.progress-line span{background:linear-gradient(90deg,#27784a,#5a9d70)!important;}
+.back-row{margin:23px 0 16px;}
+.back-btn,.small-btn,.link-btn,.video-btn{font-family:'Hind Vadodara','Noto Sans Gujarati',system-ui,sans-serif;font-weight:700;border-radius:11px;min-height:43px;box-shadow:0 2px 5px rgba(18,70,39,.06);}
+.back-btn{background:#fff;}
+.back-btn:hover,.small-btn:hover,.link-btn:hover,.video-btn:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-1px);}
+.crumbs{font-size:14px;}
+.subject-hero{padding:17px 18px;background:linear-gradient(110deg,#e5f2e8,#f6faf6);border-radius:16px;border-color:#d5e5d9;box-shadow:0 4px 12px rgba(25,68,41,.04);}
+.subject-hero h3{font-size:20px;font-weight:800;}
+.page-title{margin:22px 0 16px;}
+.page-title h2{font-size:25px;font-weight:800;letter-spacing:-.1px;}
+.page-title p{font-size:15px;}
+.progress-badge{border-radius:20px;padding:8px 12px;background:#e8f3ea;border-color:#d0e3d5;font-family:Inter,'Hind Vadodara',sans-serif;}
+.unit-grid{gap:12px;}
+.unit-card{min-height:88px;padding:15px 16px;border:1px solid #dbe7de;border-left:5px solid var(--green);border-radius:15px;box-shadow:0 4px 13px rgba(24,68,41,.045);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background .16s ease;}
+.unit-card:hover,.unit-card:focus-visible{transform:translateX(2px);border-color:#e2aaaa;border-left-color:var(--red);background:#fffafa;box-shadow:0 7px 17px rgba(120,35,35,.07);}
+.unit-number{width:45px;height:45px;flex-basis:45px;border-radius:12px;font-family:Inter,Arial,sans-serif;}
+.unit-meta strong{font-size:17px;font-weight:800;}
+.unit-meta small{font-size:14px;}
+.unit-chevron{font-size:26px;}
+.unit-resource{gap:9px;margin-bottom:17px;}
+.link-btn{background:#fff;color:#1e633d;min-height:42px;padding:9px 13px;}
+.topic-list{gap:12px;}
+.topic-card{border-radius:14px;border-color:#dce7df;box-shadow:0 3px 11px rgba(20,67,40,.035);}
+.topic-card.open{border-color:#a7cbb0;box-shadow:0 7px 17px rgba(21,76,43,.06);}
+.topic-head{padding:16px;background:#fff;gap:12px;}
+.topic-head:hover{background:#f5faf6;}
+.topic-index{width:34px;height:34px;flex-basis:34px;border-radius:10px;font-family:Inter,Arial,sans-serif;}
+.topic-name{font-size:17px;font-weight:800;}
+.topic-count{font-size:13px;background:#f1f6f2;padding:4px 8px;border-radius:20px;}
+.topic-body{padding:0 17px 17px 62px;}
+.topic-intro{font-size:15px;}
+.subtopic-list{gap:9px;}
+.subtopic-row{padding:11px 12px;border:1px solid #e3ece5;border-radius:11px;background:#fcfdfc;}
+.subtopic-row.done{background:#eef7f0;border-color:#c5ddcb;}
+.check{width:20px;height:20px;flex-basis:20px;accent-color:#26784b;}
+.subtopic-name{font-size:15.5px;line-height:1.55;}
+.video-btn{min-width:125px;min-height:40px;padding:8px 12px;font-size:14px;}
+.small-btn{background:#fff;color:#1d603a;}
+.resource-note{font-size:14px;border:1px solid #dce9df;background:#f4f9f5;border-radius:12px;padding:12px 14px;}
+.result-item{border-radius:13px;box-shadow:0 3px 10px rgba(20,67,40,.035);}
+.footer{font-size:13px;margin-top:34px;padding-top:16px;}
+/* Direct app buttons, cleaner cards and soft interactive feedback */
+.topbar{gap:12px;}
+.topbar-tools{display:flex;align-items:center;gap:9px;}
+.sound-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 12px;border-radius:11px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-family:'Hind Vadodara',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:background .18s,transform .18s,border-color .18s;}
+.sound-toggle:hover{background:#c62828;border-color:#c62828;transform:translateY(-1px);}
+.sound-dot{width:8px;height:8px;border-radius:50%;background:#8fe0a6;box-shadow:0 0 0 3px rgba(143,224,166,.16);}
+.sound-toggle.off .sound-dot{background:#ffc2c2;box-shadow:0 0 0 3px rgba(255,194,194,.15);}
+.subject-card,.unit-card,.topic-card,.subtopic-row,.result-item{will-change:transform;}
+.subject-card{animation:cardFade .34s ease both;}
+@keyframes cardFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.subject-card:active,.unit-card:active,.back-btn:active,.video-btn:active,.link-btn:active,.sound-toggle:active{transform:scale(.985);}
+.topic-card{transition:box-shadow .18s,border-color .18s,transform .18s;}
+.topic-card.open{border-color:#a7cbb0;}
+.subtopic-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:13px;}
+.subtopic-left{min-width:0;}
+.subtopic-name{font-size:16px;line-height:1.48;}
+.video-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex:0 0 auto;}
+.video-btn,.link-btn{min-width:105px;min-height:41px;padding:8px 11px;border-radius:11px;font-size:14px;font-weight:800;white-space:nowrap;box-shadow:0 3px 9px rgba(21,67,40,.07);}
+.video-btn.video-yt,.link-btn.video-yt{background:#27784b;border-color:#27784b;color:#fff;}
+.video-btn.video-brave,.link-btn.video-brave{background:#fff;border:1.5px solid #cbdccf;color:#245d3c;}
+.video-btn.video-yt:hover,.link-btn.video-yt:hover{background:#c62828;border-color:#c62828;color:#fff;}
+.video-btn.video-brave:hover,.link-btn.video-brave:hover{background:#c62828;border-color:#c62828;color:#fff;}
+.video-btn .play{font-size:12px;}
+.topic-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:13px;}
+.topic-actions .video-actions{justify-content:flex-start;}
+.resource-link-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #dce8df;background:#fff;border-radius:12px;min-width:0;}
+.resource-link-title{font-size:14px;font-weight:700;color:#345641;min-width:0;}
+.resource-link-actions{display:flex;gap:7px;flex:0 0 auto;}
+.unit-resource{display:grid;grid-template-columns:1fr;gap:8px;}
+.link-btn{min-height:37px;min-width:94px;padding:7px 9px;font-size:13px;}
+.progress-line span,.mini-progress span{transition:width .35s ease;}
+.check{width:21px;height:21px;accent-color:#26784b;}
+.check:checked{animation:checkPop .16s ease;}
+@keyframes checkPop{50%{transform:scale(1.17)}}
+.toast{z-index:1200;}
+@media(max-width:650px){
+ .topbar{align-items:center;}
+ .topbar-tools{gap:6px;}
+ .sound-toggle{min-height:37px;padding:7px 9px;font-size:12px;}
+ .sound-toggle .sound-label{display:inline;}
+ .subtopic-row{grid-template-columns:1fr;gap:9px;padding:11px;}
+ .subtopic-name{font-size:15px;}
+ .video-actions{display:grid;grid-template-columns:1fr 1fr;width:100%;}
+ .video-btn{width:100%;min-width:0;min-height:42px;font-size:13px;}
+ .topic-actions{display:grid;grid-template-columns:1fr;}
+ .topic-actions .video-actions{width:100%;}
+ .resource-link-row{align-items:stretch;flex-direction:column;gap:9px;}
+ .resource-link-title{font-size:14px;}
+ .resource-link-actions{display:grid;grid-template-columns:1fr 1fr;width:100%;}
+ .link-btn{width:100%;min-height:40px;}
+}
+@media(max-width:390px){
+ .brand-sub{font-size:10.5px;}
+ .brand-title{font-size:15px;}
+ .sound-toggle{padding:6px 7px;}
+ .sound-toggle .sound-label{font-size:11px;}
+}
+@media(prefers-reduced-motion:reduce){.subject-card{animation:none!important}.subject-card:active,.unit-card:active,.back-btn:active,.video-btn:active,.link-btn:active,.sound-toggle:active{transform:none!important}}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand" role="button" tabindex="0" onclick="goHome()" title="મુખ્ય પેજ પર જાઓ">
+      <div class="brand-mark">GTU</div>
+      <div>
+        <div class="brand-title">મારો અભ્યાસ હબ</div>
+        <div class="brand-sub">Diploma Computer Engineering · Semester 3</div>
+      </div>
+    </div>
+    <div class="topbar-tools">
+      <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" title="Sound effects on/off">
+        <span class="sound-dot" aria-hidden="true"></span><span class="sound-label" id="soundLabel">અવાજ ચાલુ</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="homeHero">
+      <h1>તમારા પાંચેય વિષયો એક જ જગ્યાએ</h1>
+      <p>પહેલા વિષય પસંદ કરો, પછી Unit ખોલો. Topic પર tap કરીને subtopic જુઓ અને <b>વિડિયો જુઓ</b> દબાવો.</p>
+      <div class="hero-stats">
+        <div class="stat-pill"><b>5</b> વિષયો</div>
+        <div class="stat-pill"><b id="totalUnits">24</b> Units</div>
+        <div class="stat-pill"><b id="totalTopics">—</b> Topics</div>
+        <div class="stat-pill"><b id="overallPercent">0%</b> પૂર્ણ</div>
+      </div>
+    </section>
+
+    <section class="toolbar" id="homeToolbar">
+      <div class="search-wrap"><span>⌕</span><input class="search-input" id="searchInput" placeholder="વિષય કે Topic શોધો…" autocomplete="off" /></div>
+      <select class="select" id="languageSelect" aria-label="Video language">
+        <option value="Gujarati">ગુજરાતી વિડિયો</option>
+        <option value="Hindi">હિન્દી વિડિયો</option>
+        <option value="English">English video</option>
+      </select>
+    </section>
+    <div id="searchView" class="view" hidden></div>
+    <section id="homeView" class="view">
+      <div class="section-head"><div><h2>વિષય પસંદ કરો</h2><p>વિષયના બોક્સ પર tap કરો.</p></div><span class="tag">GTU · SEM 3</span></div>
+      <div class="subject-grid" id="subjectGrid"></div>
+    </section>
+    <section id="contentView" class="view" hidden></section>
+  </main>
+  <footer class="footer"><span>GTU Diploma Semester 3 · Study Hub</span><span>તમારી checklist આ browser માં સાચવાશે.</span></footer>
+</div>
+<div class="toast" id="toast">સાચવ્યું</div>
+<!-- Direct YouTube and Brave launch buttons -->
+<script>
+const playlist = {
+  DEF:{unit1:"https://www.youtube.com/watch?v=hb4c-yeBQ_A",unit2:"https://www.youtube.com/watch?v=8Rh_eaO8AQc",unit3:"https://www.youtube.com/watch?v=OTGsH7lA_3I",unit4:"https://www.youtube.com/watch?v=Rcrv7OoRgVw",unit5a:"https://www.youtube.com/watch?v=cH3-AjQ-D5Y",unit5b:"https://www.youtube.com/watch?v=W7XXnFPX6tg",hindi:"https://www.ersahilkagyan.com/lectures/digital-electronics/",english:"https://www.youtube.com/playlist?list=PLBlnK6fEyqRh6isJ01MBnbNpV3ZsktSyS"},
+  DS:{main:"https://www.youtube.com/playlist?list=PLu0W_9lII9ahIappRPN0MCAgtOu3lQjQi",gujarati:"https://www.youtube.com/watch?v=U7Ft9S5Y1q8"},
+  RDBMS:{main:"https://coursehive.io/courses/database-management-systemdbms-full-course-16180",oracle:"https://coursehive.io/courses/sql-tutorials-for-beginners-oracle-database-tutorials-5891",plsql:"https://www.youtube.com/watch?v=FPjS1CtWNwo",learnvern:"https://www.learnvern.com/pl-sql-tutorial",gujarati:"https://www.youtube.com/watch?v=E6Zu2HPHocQ"},
+  FOS:{main:"https://sabaq.danixsoft.com/courses/operating-systems-gate-smashers-hindi",linux:"https://sabaq.danixsoft.com/courses/linux-zero-to-hero-hindi-m-prashant",commands:"https://www.youtube.com/watch?v=Byx4sgLR88E",shell:"https://www.youtube.com/watch?v=TtGM9GfBuok",gujarati:"https://ndl.iitkgp.ac.in/ch_document/spokentutorial/spokentutorial/linux_basic_commands_gujarati"},
+  CN:{main:"https://www.youtube.com/playlist?list=PLxCzCOWd7aiGFBD2-2joCpWOLUrDLvVV_",shesh:"https://sabaq.danixsoft.com/courses/computer-networking-full-course-hindi-shesh-chauhan",english:"https://www.youtube.com/playlist?list=PLBlnK6fEyqRgMCUAG0XRw78UA8qnv6jEx"}
+};
+const S=(name,subs=[],links={})=>({name,subs,links});
+const U=(name,topics,resources=[])=>({name,topics,resources});
+const subjects=[
+{ id:'DEF',code:'DI03000011',name:'Digital Electronics Fundamentals',short:'Number System, Logic Gates, K-Map અને Circuits',icon:'⚡',color:'#8b8cff',units:[
+U('Unit 1 – Number Systems and Binary Codes',[
+S('Introduction to Digital Systems'),S('Number Systems',['Decimal Number System','Binary Number System','Octal Number System','Hexadecimal Number System']),S('Number System Conversions',['Decimal to Binary','Binary to Decimal','Decimal to Octal','Octal to Decimal','Decimal to Hexadecimal','Hexadecimal to Decimal','Binary to Octal','Octal to Binary','Binary to Hexadecimal','Hexadecimal to Binary']),S('Binary Arithmetic Operations',['Binary Addition','Binary Subtraction']),S('Complements',['1\'s Complement','2\'s Complement','Subtraction using 1\'s Complement','Subtraction using 2\'s Complement']),S('Binary Codes',['BCD Code','Excess-3 Code','Gray Code','ASCII Code'])],[{label:'Gujarati Mega Lecture – Unit 1',url:playlist.DEF.unit1},{label:'Number conversion – Gujarati',url:'https://www.youtube.com/watch?v=ZgaT0fleyIM'},{label:'Hindi complete course',url:playlist.DEF.hindi}]),
+U('Unit 2 – Binary Logic',[
+S('Introduction to Binary Logic'),S('Positive Logic and Negative Logic'),S('Logic Gates',['AND Gate','OR Gate','NOT Gate','NAND Gate','NOR Gate','XOR Gate','XNOR Gate']),S('Logic Gate Symbols and Truth Tables'),S('Universal Gates',['NAND as Universal Gate','NOR as Universal Gate']),S('Boolean Algebra',['Boolean Postulates','Boolean Laws','Boolean Theorems','Boolean Expressions','Boolean Functions']),S("De Morgan's Theorems",['First De Morgan\'s Theorem','Second De Morgan\'s Theorem','Truth Tables of De Morgan\'s Theorems'])],[{label:'Gujarati Mega Lecture – Logic Gates',url:playlist.DEF.unit2},{label:'Gujarati Logic Gates & Truth Tables',url:'https://www.youtube.com/watch?v=wNksXDPLcWM'},{label:'Hindi lecture course',url:playlist.DEF.hindi}]),
+U('Unit 3 – Boolean Simplification using K-Map',[
+S('Need for Boolean Expression Simplification'),S('Karnaugh Map (K-Map)',['2 Variable K-Map','3 Variable K-Map','4 Variable K-Map']),S('K-Map Grouping Rules'),S('Simplification using K-Map'),S('Don\'t Care Conditions'),S('Simplification using Don\'t Care Conditions'),S('Sum of Products (SOP)'),S('Canonical SOP Form'),S('Implementation using AND, OR and NOT Gates')],[{label:'Gujarati K-Map Mega Lecture',url:playlist.DEF.unit3},{label:'Hindi K-Map & Don’t Care course',url:playlist.DEF.hindi},{label:'Don’t Care solved examples',url:'https://www.youtube.com/watch?v=ZayoUTi2tsA'}]),
+U('Unit 4 – Combinational Circuits',[
+S('Introduction to Combinational Circuits'),S('Arithmetic Circuits',['Half Adder','Full Adder','Half Subtractor','Full Subtractor']),S('Logical Circuits'),S('Encoder',['4:2 Encoder']),S('Decoder',['2:4 Decoder']),S('Multiplexer',['Introduction to Multiplexer','4:1 Multiplexer','Function of 4:1 Multiplexer','Block Diagram of 4:1 Multiplexer','Logic Diagram of 4:1 Multiplexer','Truth Table of 4:1 Multiplexer']),S('Demultiplexer',['Introduction to Demultiplexer','1:4 Demultiplexer','Function of 1:4 Demultiplexer','Block Diagram of 1:4 Demultiplexer','Logic Diagram of 1:4 Demultiplexer','Truth Table of 1:4 Demultiplexer']),S('Functions, Block Diagrams, Logic Diagrams and Truth Tables of the Above Circuits')],[{label:'Gujarati Combinational Circuits – Part 1',url:playlist.DEF.unit3},{label:'Gujarati Combinational Circuits – Part 2',url:playlist.DEF.unit4},{label:'Hindi full course',url:playlist.DEF.hindi}]),
+U('Unit 5 – Basic Sequential Circuits',[
+S('Introduction to Sequential Circuits'),S('Combinational Circuits vs Sequential Circuits'),S('Introduction to Flip-Flops'),S('Types of Flip-Flops',['SR Flip-Flop','JK Flip-Flop','D Flip-Flop','T Flip-Flop']),S('Working of Different Flip-Flops'),S('Flip-Flop Logic Diagrams'),S('Flip-Flop Truth Tables'),S('Characteristic Tables of Flip-Flops')],[{label:'Gujarati Sequential Circuits – Part 1',url:playlist.DEF.unit5a},{label:'Gujarati Sequential Circuits – Part 2',url:playlist.DEF.unit5b},{label:'Hindi full course',url:playlist.DEF.hindi}])
+]},
+{ id:'DS',code:'DI03000021',name:'Data Structures',short:'Array, Stack, Queue, Linked List, Tree અને Graph',icon:'🧩',color:'#40d7c2',units:[
+U('Unit 1 – Basic Concepts of Data Structures',[
+S('Introduction to Data'),S('Introduction to Data Structures'),S('Types of Data Structures',['Primitive Data Structures','Non-Primitive Data Structures','Linear Data Structures','Non-Linear Data Structures']),S('Algorithms',['Introduction to Algorithms','Characteristics of Algorithms']),S('Algorithm Complexity',['Time Complexity','Space Complexity','Big O Notation','Big Omega Notation','Big Theta Notation']),S('Arrays',['Introduction to Arrays','Array Representation','One-Dimensional Array','Two-Dimensional Array','Row Major Order','Column Major Order']),S('Array Operations',['Traversal','Insertion','Deletion','Searching','Updating'])],[{label:'Hindi complete Data Structures course',url:playlist.DS.main},{label:'Row Major & Column Major – video',url:'https://www.youtube.com/watch?v=CxTf9gqtw7E'}]),
+U('Unit 2 – Stacks and Queues',[
+S('Introduction to Stack'),S('Stack Representation using Array'),S('Stack Operations',['PUSH Operation','POP Operation','PEEK Operation']),S('Stack Implementation'),S('Applications of Stack'),S('Expression Notations',['Infix Expression','Prefix Expression','Postfix Expression']),S('Expression Conversion',['Infix to Postfix','Infix to Prefix']),S('Recursion',['Introduction to Recursion','Factorial using Recursion','Fibonacci Series using Recursion','GCD using Recursion']),S('Introduction to Queue'),S('Queue Representation using Array'),S('Queue Operations',['Insertion','Deletion']),S('Simple Queue',['Working','Limitations']),S('Circular Queue',['Working','Advantages']),S('Simple Queue vs Circular Queue'),S('Applications of Queue')],[{label:'Gujarati Stack Operations',url:playlist.DS.gujarati},{label:'Hindi complete course',url:playlist.DS.main},{label:'Recursion – Factorial / Fibonacci',url:'https://www.youtube.com/results?search_query=recursion+factorial+fibonacci+GCD+in+C+Hindi'}]),
+U('Unit 3 – Linked List',[
+S('Introduction to Pointers'),S('Structure in C'),S('Structure using Pointer'),S('Dynamic Memory Allocation'),S('Introduction to Linked List'),S('Linked List Representation'),S('Types of Linked List',['Singly Linked List','Doubly Linked List','Circular Linked List']),S('Singly Linked List Operations',['Insertion at Beginning','Insertion at End','Insertion Before a Given Node','Insertion After a Given Node','Insertion in Sorted Linked List','Deletion from Beginning','Deletion from End','Searching a Node','Counting Total Nodes']),S('Applications of Linked List')],[{label:'Hindi complete course – Linked List',url:playlist.DS.main},{label:'Pointers / Structures / DMA – topic videos',url:'https://www.youtube.com/results?search_query=pointers+structure+dynamic+memory+allocation+linked+list+C+Hindi'}]),
+U('Unit 4 – Trees and Graphs',[
+S('Introduction to Trees'),S('Basic Tree Terminology',['Root','Parent','Child','Sibling','Leaf Node','Degree','In-Degree','Out-Degree','Subtree','Level','Path','Depth','Height']),S('Types of Binary Trees',['Binary Tree','Complete Binary Tree','Strict Binary Tree']),S('Conversion of General Tree into Binary Tree'),S('Tree Traversal',['Inorder Traversal','Preorder Traversal','Postorder Traversal']),S('Binary Search Tree (BST)',['Introduction to BST','Insertion in BST','Deletion in BST','Searching in BST']),S('Introduction to Graphs'),S('Graph Terminology',['Vertex','Edge','Path','Cycle']),S('Types of Graphs',['Directed Graph','Undirected Graph','Connected Graph','Complete Graph','Weighted Graph'])],[{label:'Hindi complete course – Trees and Graphs',url:playlist.DS.main},{label:'General Tree to Binary Tree',url:'https://www.youtube.com/watch?v=0kiOh8f0VMA'}]),
+U('Unit 5 – Sorting and Searching (Re-mid: Bubble Sort only)',[
+S('Introduction to Sorting'),S('Bubble Sort',['Introduction to Bubble Sort','Bubble Sort Algorithm','Bubble Sort Step-by-Step Working','Bubble Sort Passes','Bubble Sort Dry Run','Bubble Sort in Ascending Order','Bubble Sort in Descending Order','Bubble Sort Program in C'])],[{label:'Bubble Sort – Hindi complete course (Lecture 50–51)',url:playlist.DS.main},{label:'Bubble Sort – Gujarati video search',url:'https://www.youtube.com/results?search_query=bubble+sort+Gujarati'}])
+]},
+{ id:'RDBMS',code:'DI03000031',name:'Relational Database Management System',short:'SQL, Database, Normalization અને PL/SQL',icon:'🗄️',color:'#ffb86b',units:[
+U('Unit 1 – Introduction to Database System and SQL Commands',[
+S('Introduction to Data and Information'),S('Difference between Data and Information'),S('Data Items',['Fields','Records','Files','Metadata']),S('Data Dictionary',['Definition','Components','Significance']),S('Database Concepts',['Definition of Database','Characteristics of Database','Importance of Database']),S('Database System',['Components of Database System','Database Environment','Database Architecture','Functions of Database System']),S('Schema, Subschema and Instance'),S('SQL Data Types',['Numeric Data Types','Character Data Types','Date and Time Data Types']),S('SQL Commands',['DDL','DML','DQL','DCL','TCL']),S('DDL Commands',['CREATE DATABASE','CREATE TABLE','ALTER TABLE','DROP TABLE','TRUNCATE TABLE']),S('DML Commands',['INSERT','UPDATE','DELETE']),S('DQL Commands',['SELECT','WHERE','DISTINCT']),S('DCL Commands',['CREATE USER','CREATE ROLE','GRANT','REVOKE']),S('TCL Commands',['COMMIT','ROLLBACK','SAVEPOINT']),S('ACID Properties of Transactions')],[{label:'Gujarati DDL / SQL Commands',url:playlist.RDBMS.gujarati},{label:'Hindi DBMS complete course',url:playlist.RDBMS.main}]),
+U('Unit 2 – SQL Operators and Functions',[
+S('SQL Operators',['Arithmetic Operators','Comparison Operators','Logical Operators']),S('Special Operators',['IN','ANY','ALL','BETWEEN','EXISTS','LIKE']),S('System Tables',['DUAL Table']),S('Single Row Numeric Functions',['ABS()','POWER()','MOD()','ROUND()','TRUNC()','SQRT()']),S('Character Functions',['INITCAP()','LOWER()','UPPER()','LTRIM()','RTRIM()','REPLACE()','SUBSTR()','INSTR()']),S('Date Functions',['ADD_MONTHS()','MONTHS_BETWEEN()','ROUND()','TRUNC()']),S('Conversion Functions',['TO_CHAR()','TO_DATE()','TO_NUMBER()']),S('Aggregate Functions',['SUM()','AVG()','COUNT()','MAX()','MIN()']),S('SQL Clauses',['GROUP BY','HAVING','ORDER BY']),S('Joins',['INNER JOIN','LEFT JOIN','RIGHT JOIN','FULL JOIN','CROSS JOIN','SELF JOIN']),S('Subqueries',['Nested Subquery','Correlated Subquery']),S('Set Operators',['UNION','UNION ALL','INTERSECT','MINUS'])],[{label:'Hindi DBMS full course',url:playlist.RDBMS.main},{label:'Oracle SQL lessons – functions and set operators',url:playlist.RDBMS.oracle},{label:'Gujarati SQL functions',url:'https://www.youtube.com/watch?v=T3zzaSoDr-Q'}]),
+U('Unit 3 – Normalization',[
+S('Introduction to Normalization'),S('Definition of Normalization'),S('Importance of Normalization'),S('Normal Forms',['First Normal Form (1NF)','Second Normal Form (2NF)','Third Normal Form (3NF)']),S('Advantages of Normalization'),S('Disadvantages of Normalization'),S('Normalization Examples and Practical Problems')],[{label:'Hindi DBMS course – Normalization',url:playlist.RDBMS.main},{label:'Gujarati 1NF lesson',url:'https://www.youtube.com/watch?v=B9rYyJXodMY'}]),
+U('Unit 4 – Integrity Constraints and Database Objects',[
+S('Integrity Constraints'),S('Domain Constraints',['NOT NULL','CHECK']),S('Entity Integrity Constraints',['UNIQUE','PRIMARY KEY']),S('Referential Integrity Constraints',['FOREIGN KEY','REFERENCES','ON DELETE CASCADE']),S('Views',['Introduction to Views','CREATE VIEW','ALTER VIEW','DROP VIEW']),S('Synonyms',['Introduction to Synonyms','CREATE SYNONYM','DROP SYNONYM']),S('Sequences',['Introduction to Sequences','CREATE SEQUENCE','ALTER SEQUENCE','DROP SEQUENCE']),S('Indexes',['Introduction to Indexes','CREATE INDEX','UNIQUE INDEX','COMPOSITE INDEX','DROP INDEX'])],[{label:'Hindi DBMS course',url:playlist.RDBMS.main},{label:'Oracle SQL objects – Views, Sequences and Indexes',url:playlist.RDBMS.oracle}]),
+U('Unit 5 – PL/SQL',[
+S('Introduction to PL/SQL'),S('PL/SQL Block Structure'),S('Data Types in PL/SQL'),S('%TYPE Attribute'),S('%ROWTYPE Attribute'),S('Advantages of PL/SQL'),S('Difference between SQL and PL/SQL'),S('Control Structures',['IF Statement','IF-ELSE Statement','Nested IF','CASE Statement']),S('Looping Statements',['LOOP','WHILE LOOP','FOR LOOP']),S('Cursors',['Introduction to Cursors','Implicit Cursor','Explicit Cursor']),S('Procedures',['CREATE PROCEDURE','Execute Procedure']),S('Functions',['CREATE FUNCTION','Execute Function']),S('Triggers',['Introduction to Triggers','BEFORE Trigger','AFTER Trigger','Row-Level Trigger','Statement-Level Trigger'])],[{label:'MPrashant Oracle PL/SQL – Hindi one-shot',url:playlist.RDBMS.plsql},{label:'LearnVern Oracle PL/SQL course',url:playlist.RDBMS.learnvern},{label:'Hindi DBMS PL/SQL lessons',url:playlist.RDBMS.main}])
+]},
+{ id:'FOS',code:'DI03000041',name:'Fundamentals of Operating System',short:'Operating systems, process management, memory and Linux',icon:'💻',color:'#66a8ff',units:[
+U('Unit 1 – Introduction to Operating System',[
+S('Introduction to Operating System'),S('Goals of Operating System'),S('Services of Operating System'),S('Types of Operating Systems',['Multiprogramming Operating System','Time Sharing Operating System','Real Time Operating System','Multithreading Operating System','Distributed Operating System','Embedded Operating System']),S('Operating System Structures',['Layered Structure','Monolithic Structure','Microkernel Structure']),S('Case Studies',['Linux Operating System','Windows Operating System','macOS'])],[{label:'Hindi Gate Smashers OS course',url:playlist.FOS.main},{label:'KnowledgeGATE OS One Shot',url:'https://www.youtube.com/watch?v=xw_OuOhjauw'}]),
+U('Unit 2 – Processes and Process Management',[
+S('Introduction to Process'),S('Introduction to Threads'),S('Process Life Cycle'),S('Process States'),S('Process Control Block (PCB)'),S('CPU Scheduling'),S('Scheduling Criteria'),S('CPU Scheduling Algorithms',['First Come First Serve (FCFS)','Shortest Job First (SJF)','Round Robin (RR)','Non-Preemptive Priority Scheduling']),S('Types of Schedulers',['Long-Term Scheduler','Short-Term Scheduler','Medium-Term Scheduler']),S('Scheduling Queues'),S('Context Switching'),S('Process Synchronization'),S('Critical Section'),S('Mutual Exclusion'),S('Race Condition'),S('Deadlock',['Introduction to Deadlock','Necessary Conditions of Deadlock','Deadlock Prevention','Deadlock Avoidance','Deadlock Detection','Deadlock Recovery','Resource Allocation Graph'])],[{label:'Hindi Gate Smashers OS course',url:playlist.FOS.main},{label:'CPU Scheduling – Hindi search',url:'https://www.youtube.com/results?search_query=CPU+scheduling+FCFS+SJF+Round+Robin+non+preemptive+priority+Hindi'}]),
+U('Unit 3 – Memory Management',[
+S('Introduction to Memory Management'),S('Logical Address and Physical Address'),S('Swapping'),S('Contiguous Memory Allocation',['Fixed Partitioning','Dynamic Partitioning']),S('Fragmentation',['Internal Fragmentation','External Fragmentation']),S('Compaction'),S('Relocation and Protection'),S('Memory Allocation Algorithms',['First Fit','Best Fit','Worst Fit']),S('Non-Contiguous Memory Allocation'),S('Paging',['Introduction to Paging','Page and Frame','Address Translation in Paging']),S('Segmentation',['Introduction to Segmentation','Address Translation in Segmentation']),S('Page Replacement Algorithms',['FIFO Page Replacement','LRU Page Replacement']),S('Page Faults'),S('Page Hits'),S('Hit Ratio and Fault Ratio')],[{label:'Hindi Gate Smashers OS course',url:playlist.FOS.main},{label:'FIFO and LRU numerical practice',url:'https://www.youtube.com/watch?v=R_T3vx9irOk'}]),
+U('Unit 5 – Unix/Linux Operating System',[
+S('Introduction to Linux'),S('Linux Architecture'),S('Linux Shell'),S('Linux Commands',['pwd','cd','mkdir','rmdir','ls','cat','cp','rm','mv','wc','split','cmp','comm','diff','head','tail','grep','sort']),S('Linux Editors and Tools',['vi','vim','gedit','gcc']),S('Shell Scripting'),S('Command-Line Arguments'),S('Operators in Shell Script',['Arithmetic Operators','Logical Operators','Relational Operators']),S('Test Command'),S('Conditional Statements',['if','if-else','case']),S('Looping Statements',['while loop','for loop']),S('Shell Script Programs',['Sum of Two Numbers','Maximum of Three Numbers','Sum and Average of N Numbers','Factorial of a Number'])],[{label:'Gujarati Spoken Tutorial – Linux commands',url:playlist.FOS.gujarati},{label:'Hindi Linux 100 Commands',url:playlist.FOS.commands},{label:'Hindi Shell Scripting full lesson',url:playlist.FOS.shell},{label:'Hindi Linux complete course',url:playlist.FOS.linux}])
+]},
+{ id:'CN',code:'DI03000051',name:'Computer Networks',short:'Network, OSI Model, Transmission Media, IP અને Security',icon:'🌐',color:'#c08bff',units:[
+U('Unit 1 – Basics of Computer Networks',[
+S('Introduction to Computer Networks'),S('Definition of Computer Network'),S('Need for Computer Networks'),S('Applications of Computer Networks'),S('Types of Connections',['Point-to-Point Connection','Multipoint Connection']),S('Types of Networks',['LAN','MAN','WAN','Internet']),S('Network Topologies',['Bus Topology','Star Topology','Ring Topology','Mesh Topology','Hybrid Topology','Tree Topology']),S('Topology Comparison',['Definition','Applications','Advantages','Disadvantages']),S('Network Standards and Organizations',['IEEE','ISOC','IETF','ISO','IRTF']),S('Types of Servers',['File Server','Print Server','Mail Server','Web Server','Proxy Server'])],[{label:'Gujarati Teaching Kishan – Networks',url:'https://www.youtube.com/watch?v=4ME9irFUC48'},{label:'Gujarati Network Topologies',url:'https://www.youtube.com/watch?v=OWZWVU3EvT8'},{label:'Hindi Gate Smashers course',url:playlist.CN.main}]),
+U('Unit 2 – Reference Models',[
+S('Introduction to Network Reference Models'),S('OSI Reference Model'),S('Seven Layers of OSI Model',['Physical Layer','Data Link Layer','Network Layer','Transport Layer','Session Layer','Presentation Layer','Application Layer']),S('Functions of All Seven OSI Layers'),S('OSI Model Diagram'),S('TCP/IP Reference Model'),S('Four Layers of TCP/IP Model',['Network Access Layer','Internet Layer','Transport Layer','Application Layer']),S('Functions of TCP/IP Layers'),S('TCP/IP Model Diagram'),S('Difference between OSI and TCP/IP Models')],[{label:'Gujarati OSI Model video search',url:'https://www.youtube.com/results?search_query=OSI+model+Gujarati'},{label:'Hindi Gate Smashers course',url:playlist.CN.main},{label:'English Neso Academy course',url:playlist.CN.english}]),
+U('Unit 3 – Transmission Media and Network Devices',[
+S('Introduction to Transmission Media'),S('Guided Transmission Media',['STP Cable','UTP Cable','Coaxial Cable','Optical Fiber Cable']),S('Connectors Used in Transmission Media'),S('Applications of Guided Media'),S('Advantages and Disadvantages of Guided Media'),S('Unguided Transmission Media'),S('Types of Wave Propagation',['Ground Wave Propagation','Sky Wave Propagation','Line-of-Sight Propagation']),S('Electromagnetic Spectrum'),S('Types of Unguided Media',['Radio Waves','Microwaves','Infrared Waves','Satellite Communication']),S('Network Devices',['Repeater','Hub','Switch','Router','Access Point','Gateway','Bridge','Network Interface Card (NIC)']),S('NIC',['Ethernet NIC','Wi-Fi NIC','Components of NIC']),S('Layer 2 Switch vs Layer 3 Switch')],[{label:'Gujarati Teaching Kishan – Transmission Media',url:'https://www.youtube.com/watch?v=5D0fIEYDAcE'},{label:'Gujarati Network Devices',url:'https://www.youtube.com/watch?v=pvsD72Rm630'},{label:'Hindi Shesh Chauhan course',url:playlist.CN.shesh},{label:'Layer 2 vs Layer 3 Switch – English',url:'https://www.youtube.com/watch?v=bdNS0K4Bt8U'}]),
+U('Unit 4 – IP Protocol',[
+S('Introduction to IP Protocol'),S('IPv4',['Characteristics of IPv4','Advantages of IPv4','Disadvantages of IPv4']),S('IPv4 Addressing'),S('Classful Addressing',['Class A','Class B','Class C','Class D','Class E']),S('Classless Addressing'),S('Subnetting'),S('Subnet Mask'),S('Reserved IPv4 Addresses'),S('IPv6',['Characteristics of IPv6','IPv6 Addressing','IPv6 Addressing Modes','IPv6 Address Types','Special IPv6 Addresses']),S('Difference between IPv4 and IPv6')],[{label:'Hindi Gate Smashers – IP Addressing and Subnetting',url:playlist.CN.main},{label:'Gujarati IPv4 / IPv6 search',url:'https://www.youtube.com/results?search_query=IPv4+IPv6+Gujarati'},{label:'English Neso Academy',url:playlist.CN.english}]),
+U('Unit 5 – Network Security (Specified 5.1 Portion Only)',[
+S('Introduction to Network Security'),S('Basic Security Concepts'),S('CIA Triad',['Confidentiality','Integrity','Availability']),S('Network Security Threats',['Viruses','Worms','Intruders','Insiders','Criminal Organizations','Information Warfare']),S('Firewall',['Introduction to Firewall','Working of Firewall','Firewall Design Principles','Packet Filtering Firewall','Proxy Firewall'])],[{label:'Gujarati – Virus and Firewall',url:'https://www.youtube.com/watch?v=JG9B6eLpe90'},{label:'Hindi – CIA Triad',url:'https://www.youtube.com/watch?v=PR96L-gCQd8'},{label:'Gate Smashers – Packet Filtering & Proxy Firewall',url:playlist.CN.main}])
+]}
+];
+
+const state={subject:null,unit:null,search:'',language:'Gujarati',expanded:new Set(),done:loadDone()};
+function loadDone(){try{return JSON.parse(localStorage.getItem('gtu_study_done')||'{}')}catch(e){return {}}}
+function saveDone(){localStorage.setItem('gtu_study_done',JSON.stringify(state.done));updateStats()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function keyOf(s,u,t,sub=''){return [s.id,u.name,t.name,sub].join('::')}
+function itemTotal(){let n=0;subjects.forEach(s=>s.units.forEach(u=>u.topics.forEach(t=>{n+=t.subs.length||1})));return n}
+function doneCount(){return subjects.reduce((sum,s)=>sum+progressForSubject(s).d,0)}
+function progressForSubject(s){let keys=[];s.units.forEach(u=>u.topics.forEach(t=>{if(t.subs.length)t.subs.forEach(sub=>keys.push(keyOf(s,u,t,sub)));else keys.push(keyOf(s,u,t))}));let d=keys.filter(k=>state.done[k]).length;return {d,n:keys.length,p:keys.length?Math.round(d/keys.length*100):0}}
+function updateStats(){const n=itemTotal(),d=doneCount();document.getElementById('totalUnits').textContent=subjects.reduce((a,s)=>a+s.units.length,0);document.getElementById('totalTopics').textContent=n;document.getElementById('overallPercent').textContent=Math.round(d/n*100)+'%';renderSubjects()}
+
+let soundEnabled = true;
+try{soundEnabled = localStorage.getItem('gtu_sound_enabled') !== '0'}catch(e){soundEnabled = true}
+let audioContext = null;
+function refreshSoundToggle(){
+ const b=document.getElementById('soundToggle'), label=document.getElementById('soundLabel');
+ if(!b||!label)return;
+ b.classList.toggle('off',!soundEnabled);
+ b.setAttribute('aria-pressed',soundEnabled?'true':'false');
+ label.textContent=soundEnabled?'અવાજ ચાલુ':'અવાજ બંધ';
+}
+function playSound(kind='tap'){
+ if(!soundEnabled)return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  if(!audioContext)audioContext=new AC();
+  if(audioContext.state==='suspended')audioContext.resume();
+  const patterns={tap:[[620,.045]],open:[[520,.055],[760,.065]],video:[[660,.05],[880,.07]],complete:[[660,.07],[830,.075],[1046,.11]],back:[[540,.05],[420,.06]]};
+  const notes=patterns[kind]||patterns.tap;
+  let at=audioContext.currentTime;
+  notes.forEach(([freq,duration],i)=>{
+   const osc=audioContext.createOscillator(),gain=audioContext.createGain();
+   osc.type='sine';osc.frequency.setValueAtTime(freq,at);
+   gain.gain.setValueAtTime(.0001,at);
+   gain.gain.exponentialRampToValueAtTime(i===notes.length-1 ? .045 : .032,at+.012);
+   gain.gain.exponentialRampToValueAtTime(.0001,at+duration);
+   osc.connect(gain);gain.connect(audioContext.destination);
+   osc.start(at);osc.stop(at+duration+.015);at+=duration+.025;
+  });
+ }catch(e){}
+}
+function act(kind='tap'){playSound(kind)}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove('show'),1600)}
+function isYoutubeUrl(url){try{const host=new URL(url,location.href).hostname.toLowerCase();return host==='youtu.be'||host==='youtube.com'||host.endsWith('.youtube.com')||host==='youtube-nocookie.com'||host.endsWith('.youtube-nocookie.com')}catch(e){return false}}
+function makeAndroidIntent(url,packageName){
+ const u=new URL(url,location.href);
+ const target=u.host+u.pathname+u.search+u.hash;
+ const fallback=encodeURIComponent(u.href);
+ return `intent://${target}#Intent;scheme=${u.protocol.replace(':','')};package=${packageName};S.browser_fallback_url=${fallback};end`;
+}
+function openInTarget(url,target){
+ if(!url)return;
+ act('video');
+ if(!/Android/i.test(navigator.userAgent)){
+  const w=window.open(url,'_blank','noopener,noreferrer');
+  if(!w)location.href=url;
+  return;
+ }
+ const packageName=target==='youtube'?'com.google.android.youtube':'com.brave.browser';
+ try{location.href=makeAndroidIntent(url,packageName)}catch(e){location.href=url}
+}
+function linkButton(label,url,cls='link-btn'){
+ const youtubeUrl=isYoutubeUrl(url)?url:youtubeSearch(label,state.language);
+ return `<div class="resource-link-row"><span class="resource-link-title">${esc(label)}</span><div class="resource-link-actions"><button class="${cls} video-yt" data-url="${esc(youtubeUrl)}" data-open="youtube" type="button">▶ YouTube</button><button class="${cls} video-brave" data-url="${esc(url)}" data-open="brave" type="button">🦁 Brave</button></div></div>`;
+}
+function youtubeSearch(query,lang){const suffix=lang==='Gujarati'?' Gujarati':lang==='Hindi'?' Hindi':' explained';return 'https://www.youtube.com/results?search_query='+encodeURIComponent(query+suffix+' computer engineering')}
+function getTopicUrl(s,u,t,sub=''){
+ const item=sub||t.name, k=String(item).toLowerCase(), unit=u.name;
+ const lang=state.language;
+ // Prefer a matching language-specific resource. If a precise topic video is not
+ // available in the selected language, open a YouTube search for that exact topic.
+ if(lang==='Gujarati'){
+  if(s.id==='DEF'){
+   if(unit.includes('Unit 1'))return k.includes('conversion')?'https://www.youtube.com/watch?v=ZgaT0fleyIM':playlist.DEF.unit1;
+   if(unit.includes('Unit 2'))return k.includes('logic gate')?'https://www.youtube.com/watch?v=wNksXDPLcWM':playlist.DEF.unit2;
+   if(unit.includes('Unit 3'))return k.includes('don')?'https://www.youtube.com/watch?v=ZayoUTi2tsA':playlist.DEF.unit3;
+   if(unit.includes('Unit 4'))return k.includes('4:1 multiplexer')?'https://www.youtube.com/watch?v=g1Lfz1XgrH8':k.includes('1:4 demultiplexer')?'https://www.youtube.com/watch?v=4kgPMT9k3bg':playlist.DEF.unit4;
+   if(unit.includes('Unit 5'))return k.includes('jk')||k.includes('t flip')?playlist.DEF.unit5b:playlist.DEF.unit5a;
+  }
+  if(s.id==='DS'){
+   if(unit.includes('Unit 2')&&k.includes('stack'))return playlist.DS.gujarati;
+   return youtubeSearch(item,'Gujarati');
+  }
+  if(s.id==='RDBMS'){
+   if(unit.includes('Unit 1')&&(k.includes('ddl')||k.includes('create table')||k.includes('alter table')||k.includes('drop table')))return playlist.RDBMS.gujarati;
+   if(unit.includes('Unit 2')&&(k.includes('function')||k.includes('numeric')||k.includes('character')||k.includes('date')))return 'https://www.youtube.com/watch?v=T3zzaSoDr-Q';
+   if(unit.includes('Unit 3')&&(k.includes('1nf')||k.includes('normalization')))return 'https://www.youtube.com/watch?v=B9rYyJXodMY';
+   return youtubeSearch(item,'Gujarati');
+  }
+  if(s.id==='FOS'){
+   if(unit.includes('Unit 5')){
+    if(k==='pwd'||k==='ls'||k==='cat'||k==='mkdir'||k==='rmdir')return playlist.FOS.gujarati;
+    if(k.includes('shell')||k.includes('script')||k.includes('loop')||k.includes('factorial'))return 'https://ndl.iitkgp.ac.in/ch_document/spokentutorial/spokentutorial/bash_basics_of_shell_scripting_gujarati';
+    return youtubeSearch(item,'Gujarati');
+   }
+   return youtubeSearch(item,'Gujarati');
+  }
+  if(s.id==='CN'){
+   if(unit.includes('Unit 1'))return k.includes('topology')?'https://www.youtube.com/watch?v=OWZWVU3EvT8':'https://www.youtube.com/watch?v=4ME9irFUC48';
+   if(unit.includes('Unit 3'))return k.includes('device')||k.includes('nic')||k.includes('switch')?'https://www.youtube.com/watch?v=pvsD72Rm630':'https://www.youtube.com/watch?v=5D0fIEYDAcE';
+   if(unit.includes('Unit 5'))return k.includes('virus')||k.includes('worm')||k.includes('firewall')?'https://www.youtube.com/watch?v=JG9B6eLpe90':youtubeSearch(item,'Gujarati');
+   return youtubeSearch(item,'Gujarati');
+  }
+ }
+ if(lang==='Hindi'){
+  if(s.id==='DEF')return playlist.DEF.hindi;
+  if(s.id==='DS')return playlist.DS.main;
+  if(s.id==='RDBMS')return unit.includes('Unit 5')?playlist.RDBMS.plsql:playlist.RDBMS.main;
+  if(s.id==='FOS')return unit.includes('Unit 5')?(k.includes('shell')||k.includes('loop')||k.includes('factorial')||k.includes('number')||k.includes('if')||k.includes('case')?playlist.FOS.shell:playlist.FOS.commands):playlist.FOS.main;
+  if(s.id==='CN')return playlist.CN.main;
+ }
+ if(lang==='English'){
+  if(s.id==='DEF')return unit.includes('Unit 4')&&k.includes('4:1')?'https://www.youtube.com/watch?v=g1Lfz1XgrH8':playlist.DEF.english;
+  if(s.id==='DS')return youtubeSearch(item,'English');
+  if(s.id==='RDBMS')return unit.includes('Unit 5')?playlist.RDBMS.oracle:playlist.RDBMS.oracle;
+  if(s.id==='FOS')return youtubeSearch(item,'English');
+  if(s.id==='CN')return playlist.CN.english;
+ }
+ return youtubeSearch(item,lang);
+}
+
+function renderSubjects(){const grid=document.getElementById('subjectGrid');if(!grid)return;grid.innerHTML=subjects.map((s,i)=>{let p=progressForSubject(s);let topicCount=s.units.reduce((n,u)=>n+u.topics.reduce((m,t)=>m+1+t.subs.length,0),0);return `<button class="subject-card" data-subject="${s.id}" style="--subject:${s.color};--glow:${s.color};animation-delay:${i*70}ms"><div class="subject-top"><div class="subject-icon">${s.icon}</div><div class="subject-code">${s.code}</div></div><h3>${esc(s.name)}</h3><p>${esc(s.short)}</p><div class="card-bottom"><span class="card-count">${s.units.length} Units · ${topicCount} મુદ્દા</span><span class="arrow-circle">›</span></div><div class="progress-line"><span style="width:${p.p}%"></span></div></button>`}).join('')}
+function hideAll(){document.getElementById('homeHero').hidden=true;document.getElementById('homeToolbar').hidden=true;document.getElementById('homeView').hidden=true;document.getElementById('searchView').hidden=true;document.getElementById('contentView').hidden=true}
+function goHome(){act();state.subject=null;state.unit=null;state.expanded.clear();document.getElementById('homeHero').hidden=false;document.getElementById('homeToolbar').hidden=false;document.getElementById('homeView').hidden=false;document.getElementById('contentView').hidden=true;document.getElementById('searchView').hidden=!!state.search;renderSubjects();if(state.search)renderSearch(state.search);window.scrollTo({top:0,behavior:'smooth'})}
+function crumbs(s,u){return `<div class="crumbs"><button data-go="home">મુખ્ય પેજ</button><span>›</span><button data-go="subject">${esc(s.name)}</button>${u?`<span>›</span><span>${esc(u.name)}</span>`:''}</div>`}
+function openSubject(id){act('open');state.subject=subjects.find(s=>s.id===id);state.unit=null;state.expanded.clear();hideAll();const v=document.getElementById('contentView');v.hidden=false;renderUnits();window.scrollTo({top:0,behavior:'smooth'})}
+function renderUnits(){const s=state.subject,p=progressForSubject(s);const v=document.getElementById('contentView');v.innerHTML=`<div class="back-row"><button class="back-btn" data-go="home">← પાછા જાઓ</button>${crumbs(s,null)}</div><div class="subject-hero"><div class="subject-hero-row"><div class="subject-hero-icon">${s.icon}</div><div><h3>${esc(s.name)}</h3><p>${s.code} · ${s.units.length} Units · ${p.d}/${p.n} અભ્યાસના મુદ્દા પૂર્ણ</p></div></div><div class="progress-line"><span style="width:${p.p}%;background:linear-gradient(90deg,${s.color},#4be0bd)"></span></div></div><div class="page-title"><div><h2>Unit પસંદ કરો</h2><p>જે Unit ભણવો હોય તેના બોક્સ પર tap કરો.</p></div><span class="progress-badge">${p.p}% પૂર્ણ</span></div><div class="unit-grid">${s.units.map((u,i)=>{let n=u.topics.reduce((a,t)=>a+(t.subs.length||1),0),d=0;u.topics.forEach(t=>{if(t.subs.length)t.subs.forEach(sub=>{if(state.done[keyOf(s,u,t,sub)])d++});else if(state.done[keyOf(s,u,t)])d++});return `<button class="unit-card" data-unit="${i}"><span class="unit-number">U${i+1}</span><span class="unit-meta"><strong>${esc(u.name)}</strong><small>${u.topics.length} મુખ્ય મુદ્દા · ${d}/${n} પૂર્ણ</small><span class="mini-progress"><span style="width:${n?d/n*100:0}%"></span></span></span><span class="unit-chevron">›</span></button>`}).join('')}</div>`}
+function renderTopics(){const s=state.subject,u=state.unit;const idx=s.units.indexOf(u);const v=document.getElementById('contentView');let n=0,d=0;u.topics.forEach(t=>{if(t.subs.length){t.subs.forEach(sub=>{n++;if(state.done[keyOf(s,u,t,sub)])d++})}else{n++;if(state.done[keyOf(s,u,t)])d++}});let p=Math.round(d/n*100);let resources=u.resources.map(r=>linkButton(r.label,r.url)).join('');v.innerHTML=`<div class="back-row"><button class="back-btn" data-go="units">← Units પર પાછા</button>${crumbs(s,u)}</div><div class="page-title"><div><h2>${esc(u.name)}</h2><p>Topic ખોલો, subtopic પસંદ કરો અને વિડિયો જુઓ.</p></div><span class="progress-badge">${p}% · ${d}/${n}</span></div><div class="unit-resource">${resources}</div><div class="topic-list">${u.topics.map((t,i)=>topicCard(s,u,t,i)).join('')}</div><p class="resource-note">નોંધ: ચોક્કસ વિડિયો લિંક ઉપલબ્ધ ન હોય તો YouTube બટનથી YouTube app અને Brave બટનથી Brave browser માં એ જ વિડિયો ખોલો.</p>`}
+function topicCard(s,u,t,i){
+ const id=keyOf(s,u,t),allDone=t.subs.length?t.subs.every(sub=>!!state.done[keyOf(s,u,t,sub)]):!!state.done[id],open=state.expanded.has(id);
+ const subs=t.subs.length?t.subs:[t.name];
+ const rows=subs.map(sub=>{
+  const k=keyOf(s,u,t,t.subs.length?sub:''),checked=!!state.done[k],exact=getTopicUrl(s,u,t,t.subs.length?sub:''),yt=isYoutubeUrl(exact)?exact:youtubeSearch(sub,state.language);
+  return `<div class="subtopic-row ${checked?'done':''}"><div class="subtopic-left"><input class="check" type="checkbox" data-check="${esc(k)}" ${checked?'checked':''} aria-label="Mark ${esc(sub)} પૂર્ણ"><span class="subtopic-name">${esc(sub)}</span></div><div class="video-actions"><button type="button" class="video-btn video-yt" data-url="${esc(yt)}" data-open="youtube" title="YouTube app માં ખોલો">▶ YouTube</button><button type="button" class="video-btn video-brave" data-url="${esc(exact)}" data-open="brave" title="Brave browser માં ખોલો">🦁 Brave</button></div></div>`;
+ }).join('');
+ const exactTopic=getTopicUrl(s,u,t),ytTopic=isYoutubeUrl(exactTopic)?exactTopic:youtubeSearch(t.name,state.language);
+ return `<article class="topic-card ${open?'open':''}"><button class="topic-head" data-expand="${esc(id)}"><span class="topic-index">${String(i+1).padStart(2,'0')}</span><span class="topic-name">${esc(t.name)}</span><span class="topic-count">${t.subs.length?t.subs.length+' subtopics':'Topic'}</span><span class="topic-chevron">⌄</span></button><div class="topic-body"><p class="topic-intro">${t.subs.length?'દરેક subtopic માટે YouTube અથવા Brave પસંદ કરો.':'વિડિયો જુઓ અને સમજ્યા પછી tick કરો.'}</p><div class="subtopic-list">${rows}</div><div class="topic-actions"><div class="video-actions"><button type="button" class="video-btn video-yt" data-url="${esc(ytTopic)}" data-open="youtube">▶ આખો Topic · YouTube</button><button type="button" class="video-btn video-brave" data-url="${esc(exactTopic)}" data-open="brave">🦁 આખો Topic · Brave</button></div><button class="small-btn" data-marktopic="${esc(id)}">✓ ${allDone?'ફરી અધૂરું કરો':'Topic પૂર્ણ કરો'}</button></div></div></article>`;
+}
+function openUnit(i){act('open');state.unit=state.subject.units[i];state.expanded.clear();renderTopics();window.scrollTo({top:0,behavior:'smooth'})}
+function renderSearch(q){const view=document.getElementById('searchView');if(!q){view.hidden=true;return}let matches=[];subjects.forEach(s=>s.units.forEach(u=>u.topics.forEach(t=>{let source=[t.name,...t.subs].join(' ').toLowerCase();if(source.includes(q.toLowerCase())||u.name.toLowerCase().includes(q.toLowerCase())||s.name.toLowerCase().includes(q.toLowerCase()))matches.push({s,u,t})})));view.hidden=false;view.innerHTML=`<div class="section-head"><div><h2>શોધના પરિણામો</h2><p>“${esc(q)}” માટે ${matches.length} પરિણામો</p></div><button class="small-btn" data-clearsearch>✕ દૂર કરો</button></div><div class="search-results">${matches.slice(0,60).map(m=>`<button class="result-item" data-result="${esc(m.s.id)}|${esc(m.u.name)}|${esc(m.t.name)}"><span class="result-icon">${m.s.icon}</span><span class="result-text"><strong>${esc(m.t.name)}</strong><small>${esc(m.s.name)} · ${esc(m.u.name)}</small></span><span>›</span></button>`).join('')||'<div class="empty">આ Topic મળ્યો નથી. બીજો શબ્દ લખો.</div>'}</div>`}
+function onSearch(){state.search=document.getElementById('searchInput').value.trim();if(state.search){document.getElementById('homeView').hidden=true;document.getElementById('contentView').hidden=true;renderSearch(state.search)}else{document.getElementById('searchView').hidden=true;document.getElementById('homeView').hidden=false}}
+function openSearchResult(id,unitName,topicName){state.search='';document.getElementById('searchInput').value='';state.subject=subjects.find(s=>s.id===id);state.unit=state.subject.units.find(u=>u.name===unitName);state.expanded.clear();const t=state.unit.topics.find(t=>t.name===topicName);if(t)state.expanded.add(keyOf(state.subject,state.unit,t));hideAll();document.getElementById('contentView').hidden=false;renderTopics();window.scrollTo({top:0,behavior:'smooth'})}
+
+document.addEventListener('click',e=>{
+ const soundBtn=e.target.closest('#soundToggle');if(soundBtn){soundEnabled=!soundEnabled;try{localStorage.setItem('gtu_sound_enabled',soundEnabled?'1':'0')}catch(e){}refreshSoundToggle();playSound('tap');showToast(soundEnabled?'અવાજ ચાલુ કર્યો':'અવાજ બંધ કર્યો');return}
+ const sub=e.target.closest('[data-subject]');if(sub){openSubject(sub.dataset.subject);return}
+ const unit=e.target.closest('[data-unit]');if(unit){openUnit(Number(unit.dataset.unit));return}
+ const go=e.target.closest('[data-go]');if(go){if(go.dataset.go==='home')goHome();else if(go.dataset.go==='subject'){act('back');state.unit=null;renderUnits()}else if(go.dataset.go==='units'){act('back');state.unit=null;renderUnits()}return}
+ const url=e.target.closest('[data-url][data-open]');if(url){openInTarget(url.dataset.url,url.dataset.open);return}
+ const ex=e.target.closest('[data-expand]');if(ex){act('open');let id=ex.dataset.expand;if(state.expanded.has(id))state.expanded.delete(id);else state.expanded.add(id);renderTopics();return}
+ const mark=e.target.closest('[data-marktopic]');if(mark){act('complete');let id=mark.dataset.marktopic;let t=state.unit.topics.find(t=>keyOf(state.subject,state.unit,t)===id);if(t){let keys=[keyOf(state.subject,state.unit,t),...t.subs.map(sub=>keyOf(state.subject,state.unit,t,sub))];let should=!keys.every(k=>state.done[k]);keys.forEach(k=>state.done[k]=should);saveDone();renderTopics();showToast(should?'Topic marked complete':'Topic unchecked')}return}
+ const result=e.target.closest('[data-result]');if(result){act();let [id,u,t]=result.dataset.result.split('|');openSearchResult(id,u,t);return}
+ if(e.target.closest('[data-clearsearch]')){document.getElementById('searchInput').value='';state.search='';document.getElementById('searchView').hidden=true;document.getElementById('homeView').hidden=false;return}
+});
+document.addEventListener('change',e=>{if(e.target.matches('[data-check]')){state.done[e.target.dataset.check]=e.target.checked;saveDone();e.target.closest('.subtopic-row').classList.toggle('done',e.target.checked);playSound(e.target.checked?'complete':'tap');showToast(e.target.checked?'પ્રગતિ સાચવી ✓':'પ્રગતિ સુધારી')}});
+document.getElementById('searchInput').addEventListener('input',onSearch);
+document.getElementById('languageSelect').addEventListener('change',e=>{state.language=e.target.value;showToast('વિડિયોની ભાષા: '+state.language)});
+refreshSoundToggle();renderSubjects();updateStats();
+</script>
+</body>
+</html>
